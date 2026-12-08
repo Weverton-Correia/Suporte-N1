@@ -1,16 +1,11 @@
-# 🖥️ Script Profissional de Suporte N1 com Logs
+# 🖥️ Suporte N1 — Script de automação com logs
 
-![PowerShell](https://img.shields.io/badge/PowerShell-5%2B-blue?logo=powershell)
-![Status](https://img.shields.io/badge/Status-Ativo-brightgreen)
-![License](https://img.shields.io/badge/License-MIT-yellow)
+![PowerShell](https://img.shields.io/badge/PowerShell-5.1%2B-blue?logo=powershell)
+![Windows](https://img.shields.io/badge/Windows-10%2B-0078D6?logo=windows)
 
-> 🔧 Automação completa para **Suporte N1** no Windows, com logs organizados e funções essenciais para diagnóstico e manutenção.
+Script em PowerShell que automatiza as tarefas mais comuns de **Suporte N1** no Windows (limpeza, diagnóstico de rede, verificação de integridade, backup e relatórios), através de um menu interativo. Cada ação é registrada em log com data e hora.
 
----
-
-## 📺 Demonstração Visual
-
-### Menu Interativo (simulação em ASCII)
+## Menu
 
 ```text
 =========================================
@@ -31,68 +26,50 @@
 13. Inventário de processos pesados
 14. Sair
 =========================================
-✨ Funcionalidades
+```
 
-🧹 Limpeza de arquivos temporários
+## Funcionalidades
 
-📊 Limpeza de cache Power BI
+- 🧹 Limpeza de arquivos temporários e do cache do Power BI
+- 🌐 Limpeza de cache e histórico do Chrome, Edge e Firefox
+- 🛠️ Verificação de integridade do Windows (`sfc /scannow`)
+- 📡 Teste de conectividade e reset de rede (release/renew + flush DNS)
+- 🔄 Atualização do Windows via módulo `PSWindowsUpdate`
+- 💾 Backup compactado (zip) de Documentos e Desktop
+- 🖥️ Relatório de hardware e software
+- 🧩 Verificação de serviços essenciais (Windows Update, Spooler, Firewall)
+- 🛡️ Scan rápido do Windows Defender
+- 📈 Inventário dos processos que mais usam CPU
+- 📝 Log único por sessão em `C:\SuporteN1_Logs`
 
-🌐 Limpeza de cache e histórico de navegadores (Chrome, Edge, Firefox)
+## Pré-requisitos
 
-🛠️ Verificação de integridade do Windows (sfc /scannow)
+- Windows 10 ou superior
+- PowerShell 5.1+ ou PowerShell 7
+- Permissão de administrador
 
-📡 Teste e diagnóstico de rede
+## Como usar
 
-🔄 Reset de rede (release/renew + flush DNS)
+```powershell
+git clone https://github.com/Weverton-Correia/Suporte-N1.git
+cd Suporte-N1
 
-💾 Backup rápido e compactado de Documentos e Desktop
-
-🖥️ Relatório de hardware e software
-
-🧩 Verificação de serviços essenciais (Windows Update, Spooler, Firewall)
-
-🛡️ Scan rápido do Windows Defender
-
-📈 Inventário de processos pesados (CPU)
-
-🔁 Atualização do Windows via PSWindowsUpdate
-
-🖲️ Opção de reinício imediato da máquina
-
-📝 Geração de logs únicos por sessão em C:\SuporteN1_Logs
-
-📋 Pré-requisitos
-
-Windows 10 ou superior
-
-PowerShell 5.1+ ou PowerShell Core
-
-Permissões de administrador 👨‍💻
-
-
-🚀 Como usar
-
-Clone este repositório:
-
-git clone https://github.com/SeuUsuario/SuporteN1.git
-
-
-Acesse a pasta do projeto:
-
-cd SuporteN1
-
-
-Execute o script como Administrador:
-
+# Em um PowerShell aberto como Administrador:
+Set-ExecutionPolicy -Scope Process Bypass
 .\SuporteN1.ps1
+```
 
-📂 Estrutura de Logs
+## Estrutura de logs
 
-Todos os relatórios ficam em:
-
+```text
 C:\SuporteN1_Logs\
-│── Log_SuporteN1_20250914_103500.txt
-│── Verificacao_Integridade_20250914_103600.txt
-│── Teste_Rede_20250914_104200.txt
-│── Relatorio_HW_SW_20250914_104800.txt
-│── ...
+├── Log_SuporteN1_20250914_103500.txt
+├── Verificacao_Integridade_20250914_103600.txt
+├── Teste_Rede_20250914_104200.txt
+├── Relatorio_HW_SW_20250914_104800.txt
+└── ...
+```
+
+## Autor
+
+Weverton Arthur — [LinkedIn](https://www.linkedin.com/in/Weverton-Arthur/)
